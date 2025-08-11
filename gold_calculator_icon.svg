@@ -1,0 +1,104 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- گرادیان طلایی -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#FFC107;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FF8F00;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#E65100;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BF360C;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- گرادیان پس‌زمینه -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#2C3E50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A252F;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- سایه -->
+    <filter id="shadow">
+      <feDropShadow dx="4" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- درخشش طلا -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- پس‌زمینه دایره‌ای -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradient)" filter="url(#shadow)"/>
+  
+  <!-- حلقه طلایی بیرونی -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="url(#goldGradient)" stroke-width="8" opacity="0.3"/>
+  
+  <!-- ماشین حساب -->
+  <g transform="translate(256, 256)">
+    <!-- بدنه ماشین حساب -->
+    <rect x="-80" y="-100" width="160" height="200" rx="20" fill="#34495E" filter="url(#shadow)"/>
+    <rect x="-75" y="-95" width="150" height="190" rx="18" fill="#2C3E50"/>
+    
+    <!-- صفحه نمایش -->
+    <rect x="-65" y="-85" width="130" height="40" rx="8" fill="#1A1A1A"/>
+    <rect x="-60" y="-80" width="120" height="30" rx="6" fill="#0D1421"/>
+    
+    <!-- متن روی صفحه -->
+    <text x="0" y="-60" text-anchor="middle" fill="url(#goldGradient)" font-family="Arial, sans-serif" font-size="16" font-weight="bold">GOLD</text>
+    
+    <!-- دکمه‌های ماشین حساب -->
+    <!-- ردیف اول -->
+    <circle cx="-45" cy="-20" r="12" fill="url(#goldGradient)" filter="url(#glow)"/>
+    <circle cx="-15" cy="-20" r="12" fill="#95A5A6"/>
+    <circle cx="15" cy="-20" r="12" fill="#95A5A6"/>
+    <circle cx="45" cy="-20" r="12" fill="#E74C3C"/>
+    
+    <!-- ردیف دوم -->
+    <circle cx="-45" cy="10" r="12" fill="#95A5A6"/>
+    <circle cx="-15" cy="10" r="12" fill="#95A5A6"/>
+    <circle cx="15" cy="10" r="12" fill="#95A5A6"/>
+    <circle cx="45" cy="10" r="12" fill="#E74C3C"/>
+    
+    <!-- ردیف سوم -->
+    <circle cx="-45" cy="40" r="12" fill="#95A5A6"/>
+    <circle cx="-15" cy="40" r="12" fill="#95A5A6"/>
+    <circle cx="15" cy="40" r="12" fill="#95A5A6"/>
+    <circle cx="45" cy="40" r="12" fill="#E74C3C"/>
+    
+    <!-- ردیف چهارم -->
+    <circle cx="-45" cy="70" r="12" fill="#95A5A6"/>
+    <circle cx="-15" cy="70" r="12" fill="#95A5A6"/>
+    <circle cx="15" cy="70" r="12" fill="#95A5A6"/>
+    <rect x="35" y="58" width="20" height="24" rx="12" fill="#27AE60"/>
+    
+    <!-- علامت‌های روی دکمه‌ها -->
+    <text x="-45" y="-16" text-anchor="middle" fill="#2C3E50" font-family="Arial, sans-serif" font-size="10" font-weight="bold">⚖</text>
+    <text x="45" y="-16" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10" font-weight="bold">÷</text>
+    <text x="45" y="14" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10" font-weight="bold">×</text>
+    <text x="45" y="44" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10" font-weight="bold">-</text>
+    <text x="45" y="74" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="10" font-weight="bold">=</text>
+  </g>
+  
+  <!-- المان‌های تزیینی طلا -->
+  <g transform="translate(256, 256)">
+    <!-- ذرات طلا -->
+    <circle cx="-120" cy="-60" r="3" fill="url(#goldGradient)" opacity="0.7">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="130" cy="-80" r="4" fill="url(#goldGradient)" opacity="0.6">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-140" cy="70" r="2" fill="url(#goldGradient)" opacity="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="90" r="3" fill="url(#goldGradient)" opacity="0.5">
+      <animate attributeName="opacity" values="0.2;0.7;0.2" dur="1.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- متن در پایین -->
+  <text x="256" y="450" text-anchor="middle" fill="url(#goldGradient)" font-family="Arial, sans-serif" font-size="24" font-weight="bold" filter="url(#glow)">GOLD CALC</text>
+</svg>
