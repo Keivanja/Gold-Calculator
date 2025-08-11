@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین حساب طلا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            color: #f39c12;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            background: rgba(248, 249, 250, 0.8);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #f39c12;
+            background: white;
+            box-shadow: 0 0 15px rgba(243, 156, 18, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .unit {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(243, 156, 18, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.3);
+        }
+
+        .result-label {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .result-unit {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .formula-section {
+            background: rgba(52, 73, 94, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-right: 4px solid #f39c12;
+        }
+
+        .formula-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .formula-text {
+            color: #7f8c8d;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .breakdown-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .breakdown-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .breakdown-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 25px;
+            margin: 0 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+            border-color: #f39c12;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-value {
+                font-size: 24px;
+            }
+        }
+
+        .animate {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🏆 ماشین حساب طلا</div>
+        <div style="text-align: center; margin-top: 10px;">
+            <button id="sellBtn" class="tab-btn active" onclick="switchTab('sell')">فروش طلا</button>
+            <button id="buyBtn" class="tab-btn" onclick="switchTab('buy')">خرید طلا</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- تب فروش طلا -->
+        <div id="sellTab" class="tab-content active">
+            <div class="calculator-grid">
+                <div class="input-group">
+                    <label for="goldPrice">قیمت طلای خام (هر گرم)</label>
+                    <input type="number" id="goldPrice" class="input-field" placeholder="0" min="0" step="1000">
+                    <span class="unit">تومان</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="weight">وزن</label>
+                    <input type="number" id="weight" class="input-field" placeholder="0" min="0" step="0.1">
+                    <span class="unit">گرم</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="laborCost">اجرت ساخت</label>
+                    <input type="number" id="laborCost" class="input-field" placeholder="0" min="0" step="0.1">
+                    <span class="unit">درصد</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="profit">سود طلافروشی</label>
+                    <input type="number" id="profit" class="input-field" placeholder="0" min="0" step="1000">
+                    <span class="unit">درصد</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="tax">مالیات ارزش افزوده</label>
+                    <input type="number" id="tax" class="input-field" placeholder="9" min="0" step="0.1" value="9">
+                    <span class="unit">درصد</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="purity">عیار طلا</label>
+                    <select id="purity" class="input-field">
+                        <option value="1">24 عیار (خالص)</option>
+                        <option value="0.916" selected>22 عیار</option>
+                        <option value="0.875">21 عیار</option>
+                        <option value="0.75">18 عیار</option>
+                        <option value="0.583">14 عیار</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateSellPrice()">
+                محاسبه قیمت فروش
+            </button>
+
+            <div id="sellResultSection" class="result-section" style="display: none;">
+                <div class="result-label">قیمت فروش محاسبه شده:</div>
+                <div class="result-value" id="sellFinalPrice">0</div>
+                <div class="result-unit">تومان</div>
+            </div>
+
+            <div id="sellBreakdown" class="breakdown" style="display: none;">
+                <div class="breakdown-item">
+                    <div class="breakdown-label">قیمت طلای خام</div>
+                    <div class="breakdown-value" id="sellRawGoldCost">0 تومان</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-label">اجرت ساخت</div>
+                    <div class="breakdown-value" id="sellLaborCostTotal">0 تومان</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-label">سود طلافروشی</div>
+                    <div class="breakdown-value" id="sellProfitAmount">0 تومان</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-label">مالیات ارزش افزوده</div>
+                    <div class="breakdown-value" id="sellTaxAmount">0 تومان</div>
+                </div>
+            </div>
+
+            <div class="formula-section">
+                <div class="formula-title">فرمول محاسبه فروش:</div>
+                <div class="formula-text">
+                    قیمت نهایی = (قیمت طلای خام × عیار × وزن) + (اجرت ساخت × قیمت طلای خام ÷ 100) + سود طلافروشی + مالیات ارزش افزوده
+                </div>
+            </div>
+        </div>
+
+        <!-- تب خرید طلا -->
+        <div id="buyTab" class="tab-content">
+            <div class="calculator-grid">
+                <div class="input-group">
+                    <label for="buyGoldPrice">قیمت طلای خام (هر گرم)</label>
+                    <input type="number" id="buyGoldPrice" class="input-field" placeholder="0" min="0" step="1000">
+                    <span class="unit">تومان</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="buyWeight">وزن</label>
+                    <input type="number" id="buyWeight" class="input-field" placeholder="0" min="0" step="0.1">
+                    <span class="unit">گرم</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="buyPurity">عیار طلا</label>
+                    <select id="buyPurity" class="input-field">
+                        <option value="1">24 عیار (خالص)</option>
+                        <option value="0.916" selected>22 عیار</option>
+                        <option value="0.875">21 عیار</option>
+                        <option value="0.75">18 عیار</option>
+                        <option value="0.583">14 عیار</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="buyRate">نرخ خرید طلا</label>
+                    <input type="number" id="buyRate" class="input-field" placeholder="740" value="740" min="0" step="10">
+                    <span class="unit">از 750</span>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateBuyPrice()">
+                محاسبه قیمت خرید
+            </button>
+
+            <div id="buyResultSection" class="result-section" style="display: none;">
+                <div class="result-label">قیمت خرید محاسبه شده:</div>
+                <div class="result-value" id="buyFinalPrice">0</div>
+                <div class="result-unit">تومان</div>
+            </div>
+
+            <div id="buyBreakdown" class="breakdown" style="display: none;">
+                <div class="breakdown-item">
+                    <div class="breakdown-label">قیمت طلای خام</div>
+                    <div class="breakdown-value" id="buyRawGoldCost">0 تومان</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-label">نرخ خرید</div>
+                    <div class="breakdown-value" id="buyRateDisplay">740/750</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-label">قیمت نهایی خرید</div>
+                    <div class="breakdown-value" id="buyFinalDisplay">0 تومان</div>
+                </div>
+            </div>
+
+            <div class="formula-section">
+                <div class="formula-title">فرمول محاسبه خرید:</div>
+                <div class="formula-text">
+                    قیمت خرید = (قیمت طلای خام × عیار × وزن × نرخ خرید) ÷ 750
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatNumber(num) {
+            return new Intl.NumberFormat('fa-IR').format(Math.round(num));
+        }
+
+        // تابع تغییر تب
+        function switchTab(tabName) {
+            // مخفی کردن همه تب‌ها
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // مخفی کردن همه دکمه‌ها
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // نمایش تب انتخاب شده
+            if (tabName === 'sell') {
+                document.getElementById('sellTab').classList.add('active');
+                document.getElementById('sellBtn').classList.add('active');
+            } else {
+                document.getElementById('buyTab').classList.add('active');
+                document.getElementById('buyBtn').classList.add('active');
+            }
+        }
+
+        function calculateSellPrice() {
+            // دریافت مقادیر از فیلدها با حذف کاما
+            const goldPrice = getNumericValue(document.getElementById('goldPrice'));
+            const weight = getNumericValue(document.getElementById('weight'));
+            const laborCost = getNumericValue(document.getElementById('laborCost'));
+            const profitPercent = getNumericValue(document.getElementById('profit'));
+            const taxPercent = getNumericValue(document.getElementById('tax')) || 9;
+            const purity = parseFloat(document.getElementById('purity').value) || 0.916;
+
+            if (goldPrice === 0 || weight === 0) {
+                alert('لطفاً قیمت طلای خام و وزن را وارد کنید');
+                return;
+            }
+
+            // محاسبه قیمت طلای خام با در نظر گیری عیار
+            const rawGoldCost = goldPrice * purity * weight;
+            
+            // محاسبه اجرت ساخت بر اساس درصد از قیمت طلای خام
+            const laborCostTotal = (rawGoldCost * laborCost) / 100;
+            
+            // محاسبه قیمت پایه (قبل از سود و مالیات)
+            const basePrice = rawGoldCost + laborCostTotal;
+            
+            // محاسبه سود طلافروشی
+            const profitAmount = (basePrice * profitPercent) / 100;
+            
+            // محاسبه قیمت پس از اضافه کردن سود
+            const priceWithProfit = basePrice + profitAmount;
+            
+            // محاسبه مالیات ارزش افزوده
+            const taxAmount = (priceWithProfit * taxPercent) / 100;
+            
+            // محاسبه قیمت نهایی
+            const finalPrice = priceWithProfit + taxAmount;
+
+            // نمایش نتایج
+            document.getElementById('sellFinalPrice').textContent = formatNumber(finalPrice);
+            document.getElementById('sellRawGoldCost').textContent = formatNumber(rawGoldCost) + ' تومان';
+            document.getElementById('sellLaborCostTotal').textContent = formatNumber(laborCostTotal) + ' تومان';
+            document.getElementById('sellProfitAmount').textContent = formatNumber(profitAmount) + ' تومان';
+            document.getElementById('sellTaxAmount').textContent = formatNumber(taxAmount) + ' تومان';
+
+            // نمایش بخش نتایج با انیمیشن
+            const resultSection = document.getElementById('sellResultSection');
+            const breakdown = document.getElementById('sellBreakdown');
+            
+            resultSection.style.display = 'block';
+            breakdown.style.display = 'grid';
+            
+            resultSection.classList.add('animate');
+            breakdown.classList.add('animate');
+            
+            // اسکرول به نتایج
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calculateBuyPrice() {
+            // دریافت مقادیر از فیلدها
+            const goldPrice = getNumericValue(document.getElementById('buyGoldPrice'));
+            const weight = getNumericValue(document.getElementById('buyWeight'));
+            const buyRate = getNumericValue(document.getElementById('buyRate')) || 740;
+            const purity = parseFloat(document.getElementById('buyPurity').value) || 0.916;
+
+            if (goldPrice === 0 || weight === 0) {
+                alert('لطفاً قیمت طلای خام و وزن را وارد کنید');
+                return;
+            }
+
+            // محاسبه قیمت طلای خام با در نظر گیری عیار
+            const rawGoldCost = goldPrice * purity * weight;
+            
+            // محاسبه قیمت خرید با فرمول: (قیمت × نرخ خرید) ÷ 750
+            const buyPrice = (rawGoldCost * buyRate) / 750;
+
+            // نمایش نتایج
+            document.getElementById('buyFinalPrice').textContent = formatNumber(buyPrice);
+            document.getElementById('buyRawGoldCost').textContent = formatNumber(rawGoldCost) + ' تومان';
+            document.getElementById('buyRateDisplay').textContent = buyRate + '/750';
+            document.getElementById('buyFinalDisplay').textContent = formatNumber(buyPrice) + ' تومان';
+
+            // نمایش بخش نتایج با انیمیشن
+            const resultSection = document.getElementById('buyResultSection');
+            const breakdown = document.getElementById('buyBreakdown');
+            
+            resultSection.style.display = 'block';
+            breakdown.style.display = 'grid';
+            
+            resultSection.classList.add('animate');
+            breakdown.classList.add('animate');
+            
+            // اسکرول به نتایج
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // اضافه کردن event listener برای کلید Enter
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                if (document.getElementById('sellTab').classList.contains('active')) {
+                    calculateSellPrice();
+                } else {
+                    calculateBuyPrice();
+                }
+            }
+        });
+
+        // اضافه کردن اعداد فارسی
+        function convertToPersianNumbers(str) {
+            const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            const englishNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+            
+            for (let i = 0; i < englishNumbers.length; i++) {
+                str = str.replace(new RegExp(englishNumbers[i], 'g'), persianNumbers[i]);
+            }
+            return str;
+        }
+
+        // حذف کاما هنگام گرفتن مقدار
+        function getNumericValue(input) {
+            return parseFloat(input.value) || 0;
+        }
+
+        // محاسبه خودکار هنگام تغییر مقادیر
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', function() {
+                const goldPrice = getNumericValue(document.getElementById('goldPrice'));
+                const weight = getNumericValue(document.getElementById('weight'));
+                const buyGoldPrice = getNumericValue(document.getElementById('buyGoldPrice'));
+                const buyWeight = getNumericValue(document.getElementById('buyWeight'));
+                
+                // محاسبه خودکار برای تب فعال
+                if (document.getElementById('sellTab').classList.contains('active')) {
+                    if (goldPrice && weight) {
+                        setTimeout(calculateSellPrice, 500);
+                    }
+                } else if (document.getElementById('buyTab').classList.contains('active')) {
+                    if (buyGoldPrice && buyWeight) {
+                        setTimeout(calculateBuyPrice, 500);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
